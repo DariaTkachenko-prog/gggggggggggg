@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вітаємо з Різдвом та Новим Роком!</title>
+
+  <meta name="description" content="Міні-гра: оберіть ялинку та набір іграшок і прикрасьте її." />
+  <meta name="keywords" content="Новий рік, привітання, подарунок, ялинка, гра" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style_github_fixed_v2.css">
+</head>
+
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Кнопка «Почати спочатку» завжди вгорі праворуч -->
+  <div class="top-controls" aria-label="Керування">
+    <button class="reset-btn" id="resetBtn" type="button">Почати спочатку</button>
+  </div>
+
+  <div class="card">
+    <h1><span class="h1-line line1">Вітаємо з Різдвом та Новим Роком! 🎄</span></h1>
+
+    <section class="tree-game" id="treeGame" aria-label="Прикрасьте ялинку">
+      <div class="game-hint" id="gameHint">
+        Оберіть ялинку й набір іграшок, якими ви хочете її прикрасити 👇
+      </div>
+
+      <!-- Стартовий екран: вибір ялинки + вибір подарунка -->
+      <div class="start-choice" id="startChoice" aria-label="Вибір ялинки і подарунка">
+        <div class="choice-block" aria-label="Вибір ялинки">
+          <div class="choice-title">Оберіть ялинку</div>
+          <div class="choices" id="treeChoice">
+            <button class="choice-btn" type="button" data-tree="1" aria-label="Ялинка 1">
+              <img class="choice-img" src="tree_1_choice.png" alt="Ялинка 1" draggable="false">
+            </button>
+            <button class="choice-btn" type="button" data-tree="2" aria-label="Ялинка 2">
+              <img class="choice-img" src="tree_2_choice.png" alt="Ялинка 2" draggable="false">
+            </button>
+            <button class="choice-btn" type="button" data-tree="3" aria-label="Ялинка 3">
+              <img class="choice-img" src="tree_3_choice.png" alt="Ялинка 3" draggable="false">
+            </button>
+          </div>
+        </div>
+
+        <div class="choice-block" aria-label="Вибір набору іграшок">
+          <div class="choice-title">Оберіть набір іграшок</div>
+          <div class="choices" id="giftChoice">
+            <button class="choice-btn" type="button" data-gift="1" aria-label="Подарунок 1">
+              <img class="choice-img" src="gift_1.png" alt="Подарунок 1" draggable="false">
+            </button>
+            <button class="choice-btn" type="button" data-gift="2" aria-label="Подарунок 2">
+              <img class="choice-img" src="gift_2.png" alt="Подарунок 2" draggable="false">
+            </button>
+            <button class="choice-btn" type="button" data-gift="3" aria-label="Подарунок 3">
+              <img class="choice-img" src="gift_3.png" alt="Подарунок 3" draggable="false">
+            </button>
+          </div>
+        </div>
+
+        <div class="continue-wrap">
+          <button class="continue-btn" id="continueBtn" type="button" disabled>Продовжити</button>
+        </div>
+      </div>
+
+      <!-- Поле гри (після «Продовжити») -->
+      <div class="game-area hidden" id="gameArea" aria-label="Гра: прикраса ялинки">
+        <div class="playfield" id="playfield" aria-label="Поле гри">
+          <div class="tree-zone" id="treeZone" aria-label="Ялинка">
+            <img class="tree" id="treeImg" src="" alt="Ялинка" draggable="false">
+          </div>
+          <!-- Іграшки створюються JS-ом -->
+        </div>
+
+        <div class="controls">
+          <button class="lights-btn hidden" id="lightsBtn" type="button" aria-label="Увімкнути гірлянду">Увімкнути гірлянду</button>
+          <button class="save-btn hidden" id="saveBtn" type="button" aria-label="Зберегти листівку">Зберегти листівку</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Опційний блок привітання (залишено, але він не впливає на гру) -->
+    <div class="congrats-wrapper hidden" aria-live="polite">
+      <div class="congrats-text">
+        <div class="congrats-text-inner">
+          <p>
+            <span class="line">З Новим роком!</span><br />
+            <span class="line">Нехай буде більше радості,</span><br />
+            <span class="line">тепла та приємних сюрпризів.</span><br /><br />
+            <span class="line signature">Ваша команда ❤️</span>
+          </p>
+        </div>
+      </div>
+      <div class="congrats-photo">
+        <img src="congrats-image.png" alt="Привітальне фото" />
+      </div>
+    </div>
+  </div>
+
+  <audio id="bg-music" src="music.mp3" loop></audio>
+  <audio id="open-sound" src="open.mp3" preload="auto"></audio>
+  <audio id="click-sound" src="mouse-click.mp3" preload="auto"></audio>
+
+  <script src="script_github.js"></script>
+</body>
+</html>
